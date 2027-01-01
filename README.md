@@ -4,14 +4,15 @@
 
 **해본 것**
 
-- Spring Boot 서버의 JWT 인증, 파일 업로드, 관리자 API 개발 ([코드](https://github.com/inu-jeongbobada/jeongboBada-backend))
-- Docker 멀티 스테이지 빌드, GitHub Actions로 테스트와 컨테이너 기동 확인 ([ci.yml](https://github.com/inu-jeongbobada/jeongboBada-backend/blob/develop/.github/workflows/ci.yml))
-- PostgreSQL 제약 조건으로 겹치는 예약 막기 ([설명](https://github.com/gihyeon23/classroom-rental#신경-쓴-점))
+- **모니터링**: 공용 서버에 node-exporter와 cAdvisor를 붙여 서버 전체와 컨테이너별 지표 수집 ([PR](https://github.com/inu-appcenter/appcenter-server-metric-monitoring/pull/3))
+- **배포**: backend를 두 자리로 나눠 배포 중 API 끊김 없애기. 로컬 측정에서 4.5초 끊김이 실패 0건으로 (리뷰 중, [PR](https://github.com/inu-appcenter/memorIN-deploy/pull/45))
+- **컨테이너 운영**: 헬스체크, 메모리 상한, 로그 로테이션, DB 포트 비공개 ([PR](https://github.com/inu-appcenter/memorIN-backend/pull/254))
+- **백엔드**: JWT 인증, presigned URL 업로드와 용량 제한, 채팅 읽음 처리 ([memorIN](https://github.com/inu-appcenter/memorIN-backend), [정보바다](https://github.com/inu-jeongbobada/jeongboBada-backend))
 
 **기술**
 
 ```
 Backend   Java, Spring Boot, Spring Security, JPA
-Database  PostgreSQL
-Infra     Docker, GitHub Actions
+Data      PostgreSQL, Flyway, MinIO (S3)
+Infra     Docker Compose, GitHub Actions, Nginx, Prometheus, Grafana
 ```
